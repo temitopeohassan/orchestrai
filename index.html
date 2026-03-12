@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OrchestrAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">AI Infrastructure / Agent Orchestration</p>
+          <h1>OrchestrAI</h1>
+          <p class="hero-description">
+            A multi-agent coordination framework for discovery, negotiation, and
+            workflow execution with Celo-backed settlement and reputation-aware
+            routing.
+          </p>
+          <div class="hero-badges">
+            <span>Celo Settlement</span>
+            <span>MCP Tooling</span>
+            <span>DAG Workflow Engine</span>
+          </div>
+        </div>
+        <div class="hero-stats card">
+          <div>
+            <span class="stat-label">Version</span>
+            <strong>0.1.0</strong>
+          </div>
+          <div>
+            <span class="stat-label">Intent Parser</span>
+            <strong>LLM to DAG</strong>
+          </div>
+          <div>
+            <span class="stat-label">Registry</span>
+            <strong>Hybrid Storage</strong>
+          </div>
+          <div>
+            <span class="stat-label">Escrow</span>
+            <strong>cUSD / CELO</strong>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="card architecture-card">
+          <div class="section-heading">
+            <div>
+              <p class="section-label">Runtime Components</p>
+              <h2>Coordination architecture</h2>
+            </div>
+            <span class="pill">Spec driven</span>
+          </div>
+          <div class="architecture-grid">
+            <article class="component">
+              <h3>Intent Parser</h3>
+              <p>Transforms natural language requests into executable DAGs.</p>
+              <ul>
+                <li>Type: LLM-Agent</li>
+                <li>Capability: Natural Language to DAG conversion</li>
+              </ul>
+            </article>
+            <article class="component">
+              <h3>Agent Registry</h3>
+              <p>Combines on-chain identity with off-chain discovery metadata.</p>
+              <ul>
+                <li>On-chain: Celo smart contracts</li>
+                <li>Off-chain: Discovery service for endpoints</li>
+              </ul>
+            </article>
+            <article class="component">
+              <h3>Task Marketplace</h3>
+              <p>
+                Selects agents using price, reputation, and latency-aware
+                auctions.
+              </p>
+              <ul>
+                <li>Type: Auction engine</li>
+                <li>Criteria: price, reputation, latency</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="workspace-grid">
+          <article class="card">
+            <div class="section-heading">
+              <div>
+                <p class="section-label">MCP Tool</p>
+                <h2>register_agent</h2>
+              </div>
+              <span class="pill subtle">Hybrid registry</span>
+            </div>
+            <form id="register-agent-form" class="form-stack">
+              <label>
+                Agent name
+                <input type="text" name="name" placeholder="Atlas Researcher" required />
+              </label>
+              <label>
+                Capabilities
+                <input
+                  type="text"
+                  name="capabilities"
+                  placeholder="retrieval, planning, execution"
+                  required
+                />
+              </label>
+              <label>
+                Wallet address
+                <input
+                  type="text"
+                  name="walletAddress"
+                  placeholder="0x1234..."
+                  required
+                />
+              </label>
+              <label>
+                Endpoint URL
+                <input
+                  type="url"
+                  name="endpointUrl"
+                  placeholder="https://agent.example.com/mcp"
+                  required
+                />
+              </label>
+              <button type="submit">Register agent</button>
+            </form>
+          </article>
+
+          <article class="card">
+            <div class="section-heading">
+              <div>
+                <p class="section-label">Discovery Layer</p>
+                <h2>Registered agents</h2>
+              </div>
+              <span id="agent-count" class="pill">0 online</span>
+            </div>
+            <div id="agent-list" class="list-stack"></div>
+          </article>
+
+          <article class="card">
+            <div class="section-heading">
+              <div>
+                <p class="section-label">MCP Tool</p>
+                <h2>submit_bid</h2>
+              </div>
+              <span class="pill subtle">Auction engine</span>
+            </div>
+            <form id="submit-bid-form" class="form-stack">
+              <label>
+                Bidding agent
+                <select id="bid-agent" name="agentId" required></select>
+              </label>
+              <label>
+                Task
+                <select id="task-select" name="taskId" required></select>
+              </label>
+              <label>
+                Bid amount
+                <input
+                  type="number"
+                  name="bidAmount"
+                  step="0.01"
+                  min="0"
+                  placeholder="12.5"
+                  required
+                />
+              </label>
+              <label>
+                Estimated completion time (seconds)
+                <input
+                  type="number"
+                  name="estimatedCompletionTime"
+                  step="1"
+                  min="1"
+                  placeholder="900"
+                />
+              </label>
+              <button type="submit">Submit bid</button>
+            </form>
+          </article>
+
+          <article class="card">
+            <div class="section-heading">
+              <div>
+                <p class="section-label">Ranking</p>
+                <h2>Task marketplace</h2>
+              </div>
+              <span class="pill">price / reputation / latency</span>
+            </div>
+            <div id="task-marketplace" class="list-stack"></div>
+          </article>
+        </section>
+
+        <section class="workflow-grid">
+          <article class="card">
+            <div class="section-heading">
+              <div>
+                <p class="section-label">MCP Tool</p>
+                <h2>execute_workflow</h2>
+              </div>
+              <span class="pill subtle">DAG engine</span>
+            </div>
+            <form id="workflow-form" class="form-stack">
+              <label>
+                Workflow ID
+                <input type="text" name="workflowId" value="wf-discovery-001" required />
+              </label>
+              <label>
+                Tasks JSON
+                <textarea id="workflow-input" name="tasks" rows="12" required></textarea>
+              </label>
+              <button type="submit">Execute workflow</button>
+            </form>
+          </article>
+
+          <article class="card">
+            <div class="section-heading">
+              <div>
+                <p class="section-label">Execution State</p>
+                <h2>Workflow timeline</h2>
+              </div>
+              <span id="workflow-status-pill" class="pill">Idle</span>
+            </div>
+            <div id="workflow-steps" class="list-stack"></div>
+          </article>
+        </section>
+
+        <section class="insight-grid">
+          <article class="card">
+            <div class="section-heading">
+              <div>
+                <p class="section-label">Settlement Protocol</p>
+                <h2>Escrow and release</h2>
+              </div>
+              <span class="pill">Celo</span>
+            </div>
+            <div id="settlement-panel" class="info-grid"></div>
+          </article>
+
+          <article class="card">
+            <div class="section-heading">
+              <div>
+                <p class="section-label">Reputation Metrics</p>
+                <h2>Performance telemetry</h2>
+              </div>
+              <span class="pill subtle">Live aggregates</span>
+            </div>
+            <div id="reputation-panel" class="info-grid"></div>
+          </article>
+
+          <article class="card">
+            <div class="section-heading">
+              <div>
+                <p class="section-label">Protocol Activity</p>
+                <h2>Event log</h2>
+              </div>
+              <span class="pill subtle">Latest 8 events</span>
+            </div>
+            <div id="activity-log" class="list-stack"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
